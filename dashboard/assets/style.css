@@ -1,0 +1,337 @@
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-sidebar: #0f172a;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: #e2e8f0;
+  --accent-blue: #0284c7;
+  --accent-teal: #0d9488;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 295px;
+  flex-shrink: 0;
+  background-color: var(--bg-sidebar);
+  color: #f8fafc;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #1e293b;
+}
+
+.sidebar-brand {
+  margin-bottom: 14px;
+}
+
+.brand-kicker {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.brand-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #ffffff;
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.scope-pill {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #e2e8f0;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.filter-group {
+  margin-bottom: 12px;
+}
+
+.filter-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.filter-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.select-all-btn {
+  padding: 0 !important;
+  font-size: 11px !important;
+  color: #38bdf8 !important;
+  text-decoration: none !important;
+}
+
+.select-all-btn:hover {
+  text-decoration: underline !important;
+}
+
+/* Keep Dash 4 Dropdown and DatePicker inputs high-contrast inside dark sidebar */
+.sidebar .dash-dropdown,
+.sidebar .dash-datepicker-input,
+.sidebar .dash-datepicker-input-wrapper,
+.sidebar .dash-datepicker-range {
+  color: #0f172a !important;
+  font-size: 12px;
+}
+
+.sidebar .dash-datepicker-input {
+  font-weight: 600 !important;
+}
+
+.sidebar .dash-dropdown button,
+.sidebar .dash-dropdown input,
+.sidebar .dash-dropdown span {
+  color: #0f172a;
+}
+
+.sidebar .DateRangePicker {
+  width: 100%;
+}
+
+.sidebar .DateRangePickerInput {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1px 4px;
+}
+
+.sidebar .DateInput {
+  background: transparent;
+  width: 44%;
+}
+
+.sidebar .DateInput_input {
+  background-color: #ffffff;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 4px;
+  border: none;
+  text-align: center;
+  width: 100%;
+}
+
+.sidebar .DateRangePickerInput_arrow_svg {
+  fill: #475569;
+}
+
+.reset-btn {
+  border-color: #475569 !important;
+  color: #e2e8f0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.reset-btn:hover {
+  background-color: #334155 !important;
+}
+
+.sidebar-divider {
+  border-color: #334155;
+  margin: 16px 0 14px 0;
+}
+
+.export-btn {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* Main Workspace */
+.main-content {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px 36px 28px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.page-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.header-meta-badge {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border: 1px solid #bae6fd;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* KPI Cards */
+.kpi-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  height: 100%;
+}
+
+.kpi-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.kpi-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.kpi-badge {
+  font-size: 11px;
+  font-weight: 600;
+  background-color: #f1f5f9;
+  color: #334155;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 4px;
+}
+
+.kpi-subtext {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Chart Cards */
+.chart-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 16px 8px 16px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  height: 100%;
+}
+
+.chart-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.chart-subtitle {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.ontime-radio .form-check-inline {
+  margin-right: 10px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Overview & Table Panel */
+.panel-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  margin-top: 4px;
+}
+
+.empty-alert {
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991.98px) {
+  .app-shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #1e293b;
+  }
+  .main-content {
+    padding: 18px 16px 28px 16px;
+  }
+}
