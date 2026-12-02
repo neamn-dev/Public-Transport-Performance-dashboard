@@ -47,7 +47,7 @@ def test_raw_workbook_intact_and_multi_sheet() -> None:
     assert sheets["Group3_Public_Transport"]["columns"] == 10
 
 
-def test_data_quality_and_cleaning_pipeline() -> None:
+def test_data_quality_and_cleaning_pipeline(tmp_path: Path) -> None:
     raw = load_raw_data(RAW_DATA_PATH)
     qa = assess_data_quality(raw)
     assert qa["total_missing"] == 0
@@ -65,7 +65,8 @@ def test_data_quality_and_cleaning_pipeline() -> None:
     assert "Fare_Per_Passenger_ETB" in cleaned.columns
     assert not log_df.empty
 
-    out_path = export_cleaned_dataset(cleaned, CLEANED_DATA_PATH, log_df)
+    assert CLEANED_DATA_PATH.exists()
+    out_path = export_cleaned_dataset(cleaned, tmp_path / "cleaned_dataset.xlsx", log_df)
     assert out_path.exists()
     xl = pd.ExcelFile(out_path, engine="openpyxl")
     assert set(["Cleaned_Transport_Data", "Descriptive_Statistics", "Cleaning_Log"]).issubset(
