@@ -68,8 +68,10 @@ def _build_filter_block(
     dropdown_id: str,
     select_all_id: str,
     options: list[str],
+    all_summary_label: str,
+    placeholder: str,
 ) -> html.Div:
-    """Create a labeled multi-select filter with a quick Select All action."""
+    """Create a labeled multi-select filter with compact summary and Select All action."""
     return html.Div(
         className="filter-group",
         children=[
@@ -92,8 +94,10 @@ def _build_filter_block(
                 options=[{"label": opt, "value": opt} for opt in options],
                 value=options,
                 multi=True,
-                placeholder=f"Select {label.lower()}...",
+                closeOnSelect=False,
+                placeholder=placeholder,
                 clearable=True,
+                labels={"selected_count": all_summary_label},
                 className="filter-dropdown",
             ),
         ],
@@ -101,7 +105,7 @@ def _build_filter_block(
 
 
 def build_sidebar(df: pd.DataFrame) -> html.Aside:
-    """Build the dashboard control sidebar containing filters and export tools."""
+    """Build the dashboard control sidebar containing navigation, structured filters, and exports."""
     routes = sorted(df["Route"].unique().tolist())
     vehicle_types = sorted(df["Vehicle_Type"].unique().tolist())
     peak_periods = sorted(df["Peak_Period"].unique().tolist())
@@ -112,12 +116,29 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
     trip_filters = html.Div(
         className="filter-group-stack",
         children=[
-            _build_filter_block("Route", "filter-route", "btn-all-routes", routes),
             _build_filter_block(
-                "Vehicle Type", "filter-vehicle", "btn-all-vehicles", vehicle_types
+                "Route",
+                "filter-route",
+                "btn-all-routes",
+                routes,
+                f"All {len(routes)} routes selected",
+                "No routes selected",
             ),
             _build_filter_block(
-                "Peak Period", "filter-peak", "btn-all-peaks", peak_periods
+                "Vehicle Type",
+                "filter-vehicle",
+                "btn-all-vehicles",
+                vehicle_types,
+                f"All {len(vehicle_types)} vehicle types selected",
+                "No vehicle types selected",
+            ),
+            _build_filter_block(
+                "Peak Period",
+                "filter-peak",
+                "btn-all-peaks",
+                peak_periods,
+                f"All {len(peak_periods)} peak periods selected",
+                "No periods selected",
             ),
         ],
     )
@@ -126,7 +147,12 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
         className="filter-group-stack",
         children=[
             _build_filter_block(
-                "On-Time Status", "filter-ontime", "btn-all-ontime", on_time_statuses
+                "On-Time Status",
+                "filter-ontime",
+                "btn-all-ontime",
+                on_time_statuses,
+                "All statuses (Yes, No)",
+                "No status selected",
             ),
         ],
     )
@@ -184,6 +210,11 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                                 className="filter-label-row",
                                 children=[
                                     html.Label("Date Filter", className="filter-label"),
+                                    html.Span(
+                                        "Full period",
+                                        id="filter-date-summary",
+                                        className="filter-status-hint",
+                                    ),
                                 ],
                             ),
                             dcc.DatePickerRange(
@@ -210,13 +241,13 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                                     dbc.AccordionItem(
                                         id="accordion-trip-item",
                                         item_id="group-trip",
-                                        title="Trip Characteristics",
+                                        title="Trip Characteristics · All active",
                                         children=trip_filters,
                                     ),
                                     dbc.AccordionItem(
                                         id="accordion-perf-item",
                                         item_id="group-perf",
-                                        title="Performance Filter",
+                                        title="Performance Filter · All",
                                         children=performance_filters,
                                     ),
                                 ],

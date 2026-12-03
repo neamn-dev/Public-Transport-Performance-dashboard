@@ -230,15 +230,6 @@ body {
   box-shadow: 0 6px 14px rgba(59, 91, 219, 0.25);
 }
 
-.scope-pill {
-  background-color: var(--accent-soft);
-  border-radius: 999px;
-  padding: 2px 9px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--accent-primary);
-}
-
 /* Structured Filter Panel & Independent Scroll Region */
 .sidebar-filter-shell {
   display: flex;
@@ -413,6 +404,51 @@ body {
   white-space: nowrap;
   color: var(--text-primary);
   font-weight: 500;
+}
+
+/* Show clean summary badge instead of overflowing comma list when 2+ items selected */
+.sidebar .dash-dropdown-grid-container:has(.dash-dropdown-value-count) .dash-dropdown-value {
+  display: none !important;
+}
+
+.sidebar .dash-dropdown-value-count {
+  background-color: transparent !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+  padding: 0 !important;
+  margin-right: auto;
+  white-space: nowrap;
+}
+
+.sidebar .dash-dropdown-placeholder {
+  color: var(--text-secondary) !important;
+}
+
+.sidebar .dash-datepicker-input-wrapper {
+  background-color: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 9px !important;
+  padding: 2px 6px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  min-height: 36px;
+}
+
+.sidebar .dash-datepicker-input-wrapper:focus-within {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(59, 91, 219, 0.14) !important;
+}
+
+.sidebar .dash-datepicker-input {
+  color: var(--text-primary) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+.sidebar .dash-datepicker-range {
+  width: 100%;
 }
 
 .reset-btn {

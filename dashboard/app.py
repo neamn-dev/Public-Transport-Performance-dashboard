@@ -417,6 +417,89 @@ def _register_callbacks(app: dash.Dash) -> None:
         return cur_start, cur_end, cur_routes, cur_vehicles, cur_peaks, cur_ontime
 
     @app.callback(
+        Output("filter-date-summary", "children"),
+        Output("accordion-trip-item", "title"),
+        Output("accordion-perf-item", "title"),
+        Output("filter-route", "labels"),
+        Output("filter-vehicle", "labels"),
+        Output("filter-peak", "labels"),
+        Output("filter-ontime", "labels"),
+        Input("filter-date-range", "start_date"),
+        Input("filter-date-range", "end_date"),
+        Input("filter-route", "value"),
+        Input("filter-vehicle", "value"),
+        Input("filter-peak", "value"),
+        Input("filter-ontime", "value"),
+    )
+    def update_filter_group_summaries(
+        start_date,
+        end_date,
+        routes,
+        vehicle_types,
+        peak_periods,
+        on_time_statuses,
+    ):
+        is_full_date = (
+            str(start_date)[:10] == str(MIN_DATE)
+            and str(end_date)[:10] == str(MAX_DATE)
+        )
+        date_hint = "Full period" if is_full_date else "Custom range"
+
+        r_vals = routes or []
+        v_vals = vehicle_types or []
+        p_vals = peak_periods or []
+        o_vals = on_time_statuses or []
+
+        trip_modified = sum([
+            len(r_vals) != len(ALL_ROUTES),
+            len(v_vals) != len(ALL_VEHICLES),
+            len(p_vals) != len(ALL_PEAKS),
+        ])
+        trip_title = (
+            "Trip Characteristics · All active"
+            if trip_modified == 0
+            else f"Trip Characteristics · {trip_modified} filtered"
+        )
+
+        if len(o_vals) == len(ALL_ONTIME):
+            perf_title = "Performance Filter · All"
+        elif len(o_vals) == 1:
+            perf_title = f"Performance Filter · {o_vals[0]} only"
+        else:
+            perf_title = "Performance Filter · None"
+
+        route_lbl = (
+            f"All {len(ALL_ROUTES)} routes selected"
+            if len(r_vals) == len(ALL_ROUTES)
+            else "{num_selected} routes selected"
+        )
+        veh_lbl = (
+            f"All {len(ALL_VEHICLES)} vehicle types selected"
+            if len(v_vals) == len(ALL_VEHICLES)
+            else "{num_selected} vehicle types selected"
+        )
+        peak_lbl = (
+            f"All {len(ALL_PEAKS)} peak periods selected"
+            if len(p_vals) == len(ALL_PEAKS)
+            else "{num_selected} peak periods selected"
+        )
+        ontime_lbl = (
+            "All statuses (Yes, No)"
+            if len(o_vals) == len(ALL_ONTIME)
+            else "{num_selected} statuses selected"
+        )
+
+        return (
+            date_hint,
+            trip_title,
+            perf_title,
+            {"selected_count": route_lbl},
+            {"selected_count": veh_lbl},
+            {"selected_count": peak_lbl},
+            {"selected_count": ontime_lbl},
+        )
+
+    @app.callback(
         Output("filter-scope-pill", "children"),
         Output("header-scope-badge", "children"),
         Output("empty-state-container", "children"),
