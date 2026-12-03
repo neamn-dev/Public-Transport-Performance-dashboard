@@ -11,11 +11,11 @@ PALETTE = {
     "navy": "#0F172A",
     "slate": "#334155",
     "muted": "#64748B",
-    "grid": "#E2E8F0",
-    "blue": "#0284C7",
+    "grid": "#EEF2F6",
+    "blue": "#3B5BDB",
     "teal": "#0D9488",
-    "amber": "#D97706",
-    "red": "#DC2626",
+    "amber": "#F59E0B",
+    "red": "#E11D48",
     "bg": "#FFFFFF",
 }
 
@@ -24,39 +24,50 @@ ONTIME_COLORS = {"Yes": PALETTE["teal"], "No": PALETTE["red"]}
 ROUTE_ORDER = ["Route 1", "Route 2", "Route 3", "Route 4", "Route 5"]
 
 
-def _apply_base_layout(fig: go.Figure, title: str, height: int = 370) -> go.Figure:
+def _apply_base_layout(fig: go.Figure, title: str, height: int = 360) -> go.Figure:
     """Apply consistent typography, margins, and grid styling to any chart."""
     fig.update_layout(
         title={
             "text": title,
-            "x": 0.01,
+            "x": 0.0,
             "y": 0.96,
             "xanchor": "left",
             "yanchor": "top",
-            "font": {"size": 15, "color": PALETTE["navy"], "family": "Inter, Segoe UI, sans-serif"},
+            "font": {
+                "size": 15,
+                "color": PALETTE["navy"],
+                "family": "Inter, Segoe UI, -apple-system, sans-serif",
+            },
         },
         height=height,
-        margin={"l": 56, "r": 24, "t": 84, "b": 46},
+        margin={"l": 52, "r": 20, "t": 78, "b": 44},
         paper_bgcolor=PALETTE["bg"],
         plot_bgcolor=PALETTE["bg"],
-        font={"family": "Inter, Segoe UI, sans-serif", "size": 12, "color": PALETTE["slate"]},
-        hoverlabel={"bgcolor": PALETTE["navy"], "font_color": "#FFFFFF", "font_size": 12},
+        font={"family": "Inter, Segoe UI, -apple-system, sans-serif", "size": 12, "color": PALETTE["slate"]},
+        hoverlabel={
+            "bgcolor": "#111827",
+            "bordercolor": "#111827",
+            "font_color": "#FFFFFF",
+            "font_size": 12,
+        },
         legend={
             "orientation": "h",
             "yanchor": "bottom",
-            "y": 1.01,
+            "y": 1.02,
             "xanchor": "left",
             "x": 0.0,
             "title_text": "",
+            "font": {"size": 11, "color": PALETTE["muted"]},
         },
     )
-    fig.update_xaxes(showgrid=False, linecolor=PALETTE["grid"], tickfont={"size": 11})
+    fig.update_xaxes(showgrid=False, linecolor="#E5E7EB", tickfont={"size": 11, "color": PALETTE["muted"]})
     fig.update_yaxes(
         gridcolor=PALETTE["grid"],
         gridwidth=1,
+        griddash="dot",
         zeroline=False,
-        linecolor=PALETTE["grid"],
-        tickfont={"size": 11},
+        linecolor="#E5E7EB",
+        tickfont={"size": 11, "color": PALETTE["muted"]},
     )
     return fig
 
@@ -101,7 +112,7 @@ def create_passengers_by_route_chart(df: pd.DataFrame) -> go.Figure:
             x=grouped["Total_Passengers"],
             y=grouped["Route"],
             orientation="h",
-            marker={"color": PALETTE["blue"], "cornerradius": 4},
+            marker={"color": PALETTE["blue"], "cornerradius": 6},
             text=[
                 f"{int(pax):,} pax ({avg:.1f}/trip)"
                 for pax, avg in zip(grouped["Total_Passengers"], grouped["Avg_Passengers"])
@@ -202,7 +213,7 @@ def create_ontime_comparison_chart(df: pd.DataFrame, group_by: str = "Route") ->
                 name=label,
                 x=order,
                 y=sub["Trips"].astype(int),
-                marker_color=color,
+                marker={"color": color, "cornerradius": 6},
                 text=[
                     f"{int(t)} ({p:.0f}%)" if t > 0 else ""
                     for t, p in zip(sub["Trips"], sub["Pct"])
@@ -248,7 +259,7 @@ def create_monthly_trend_chart(df: pd.DataFrame) -> go.Figure:
             name="Fare Revenue (ETB)",
             x=monthly["Month_Label"],
             y=monthly["Total_Revenue"],
-            marker_color="rgba(2, 132, 199, 0.78)",
+            marker={"color": "rgba(59, 91, 219, 0.85)", "cornerradius": 6},
             customdata=monthly[["Trips", "Total_Passengers"]],
             hovertemplate=(
                 "<b>%{x}</b><br>"
@@ -268,8 +279,8 @@ def create_monthly_trend_chart(df: pd.DataFrame) -> go.Figure:
             mode="lines+markers+text",
             text=[f"{val:.0f}%" for val in monthly["On_Time_Rate"]],
             textposition="top center",
-            line={"color": PALETTE["amber"], "width": 3},
-            marker={"size": 8, "color": PALETTE["amber"]},
+            line={"color": PALETTE["amber"], "width": 3, "shape": "spline"},
+            marker={"size": 8, "color": PALETTE["amber"], "line": {"width": 2, "color": "#FFFFFF"}},
             hovertemplate="<b>%{x}</b><br>On-Time Rate: %{y:.1f}%<extra></extra>",
         ),
         secondary_y=True,
@@ -314,3 +325,4 @@ def create_passengers_vs_revenue_scatter(df: pd.DataFrame) -> go.Figure:
     fig.update_xaxes(title_text="Passengers per Trip (count)", showgrid=True, gridcolor=PALETTE["grid"])
     fig.update_yaxes(title_text="Fare Revenue (ETB)")
     return fig
+
