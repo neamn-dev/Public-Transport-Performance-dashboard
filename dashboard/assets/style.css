@@ -653,18 +653,55 @@ body {
   color: #ffffff;
 }
 
-/* Overview & Table Panel */
+/* Tables & Analytical Panel */
 .panel-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   padding: 18px 20px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-  margin-top: 4px;
+  box-shadow: var(--shadow-card);
+  margin-top: 2px;
+}
+
+.template-tabs.nav-tabs,
+.panel-card .nav-tabs {
+  border-bottom: 1px solid var(--border-subtle);
+  gap: 8px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.template-tabs .nav-link,
+.panel-card .nav-tabs .nav-link {
+  border: none !important;
+  border-radius: 10px 10px 0 0 !important;
+  color: var(--text-secondary) !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+.template-tabs .nav-link.active,
+.panel-card .nav-tabs .nav-link.active {
+  background-color: var(--accent-soft) !important;
+  color: var(--accent-primary) !important;
+}
+
+.section-table-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.section-table-subtitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .empty-alert {
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   font-size: 13px;
 }
 

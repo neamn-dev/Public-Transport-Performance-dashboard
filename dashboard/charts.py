@@ -287,6 +287,7 @@ def create_monthly_trend_chart(df: pd.DataFrame) -> go.Figure:
     )
 
     fig = _apply_base_layout(fig, title)
+    fig.update_layout(margin={"l": 56, "r": 56, "t": 78, "b": 44})
     fig.update_xaxes(title_text="Month (2025)")
     fig.update_yaxes(title_text="Fare Revenue (ETB)", secondary_y=False)
     fig.update_yaxes(

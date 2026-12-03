@@ -228,6 +228,7 @@ def create_dash_app() -> dash.Dash:
                             dbc.Tabs(
                                 id="analytics-tabs",
                                 active_tab="tab-stats",
+                                className="template-tabs",
                                 children=[
                                     dbc.Tab(
                                         label="Dataset Overview & Summary Statistics",
@@ -238,7 +239,7 @@ def create_dash_app() -> dash.Dash:
                                                 children=[
                                                     html.H5(
                                                         "Numerical Descriptive Statistics (Filtered Scope)",
-                                                        className="mb-2",
+                                                        className="section-table-title mb-2",
                                                     ),
                                                     build_stats_table(
                                                         compute_descriptive_stats(DATA_FRAME).drop(
@@ -253,7 +254,7 @@ def create_dash_app() -> dash.Dash:
                                                                 [
                                                                     html.H6(
                                                                         "Route Frequency Distribution",
-                                                                        className="mb-2",
+                                                                        className="section-table-subtitle mb-2",
                                                                     ),
                                                                     build_stats_table(
                                                                         compute_frequency_table(
@@ -270,7 +271,7 @@ def create_dash_app() -> dash.Dash:
                                                                 [
                                                                     html.H6(
                                                                         "Vehicle Type Distribution",
-                                                                        className="mb-2",
+                                                                        className="section-table-subtitle mb-2",
                                                                     ),
                                                                     build_stats_table(
                                                                         compute_frequency_table(
@@ -287,7 +288,7 @@ def create_dash_app() -> dash.Dash:
                                                                 [
                                                                     html.H6(
                                                                         "Peak Period Distribution",
-                                                                        className="mb-2",
+                                                                        className="section-table-subtitle mb-2",
                                                                     ),
                                                                     build_stats_table(
                                                                         compute_frequency_table(

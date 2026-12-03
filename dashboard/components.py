@@ -262,7 +262,7 @@ def build_chart_card(
 
 
 def build_stats_table(df: pd.DataFrame, table_id: str) -> dash_table.DataTable:
-    """Render a clean, formatted DataTable for descriptive stats or trip rows."""
+    """Render a clean, template-styled DataTable for descriptive stats or trip rows."""
     return dash_table.DataTable(
         id=table_id,
         columns=[{"name": col.replace("_", " "), "id": col} for col in df.columns],
@@ -272,24 +272,29 @@ def build_stats_table(df: pd.DataFrame, table_id: str) -> dash_table.DataTable:
         page_size=12,
         style_table={"overflowX": "auto"},
         style_header={
-            "backgroundColor": "#F1F5F9",
-            "color": "#0F172A",
+            "backgroundColor": "#F8FAFC",
+            "color": "#475569",
             "fontWeight": "600",
-            "fontSize": "12px",
-            "borderBottom": "2px solid #CBD5E1",
+            "fontSize": "11.5px",
+            "textTransform": "uppercase",
+            "letterSpacing": "0.03em",
+            "borderTop": "1px solid #E5E7EB",
+            "borderBottom": "1px solid #E5E7EB",
             "padding": "10px 12px",
             "textAlign": "left",
         },
         style_cell={
-            "fontFamily": "Inter, Segoe UI, sans-serif",
-            "fontSize": "12px",
-            "color": "#334155",
-            "padding": "8px 12px",
-            "borderBottom": "1px solid #E2E8F0",
+            "fontFamily": "Inter, Segoe UI, -apple-system, sans-serif",
+            "fontSize": "12.5px",
+            "color": "#0F172A",
+            "padding": "9px 12px",
+            "borderBottom": "1px solid #F1F5F9",
+            "borderLeft": "none",
+            "borderRight": "none",
             "textAlign": "left",
             "whiteSpace": "nowrap",
         },
         style_data_conditional=[
-            {"if": {"row_index": "odd"}, "backgroundColor": "#F8FAFC"},
+            {"if": {"row_index": "odd"}, "backgroundColor": "#FAFBFD"},
         ],
     )
