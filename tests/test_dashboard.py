@@ -23,6 +23,7 @@ from dashboard.charts import (  # noqa: E402
     create_ontime_comparison_chart,
     create_passengers_by_route_chart,
     create_passengers_vs_revenue_scatter,
+    create_revenue_share_pie_chart,
 )
 from dashboard.data_processing import (  # noqa: E402
     CLEANED_DATA_PATH,
@@ -115,6 +116,7 @@ def test_charts_render_non_empty_and_empty_states() -> None:
         create_ontime_comparison_chart,
         create_monthly_trend_chart,
         create_passengers_vs_revenue_scatter,
+        create_revenue_share_pie_chart,
     ]:
         fig_full = builder(DATA_FRAME)
         assert len(fig_full.data) >= 1
@@ -241,3 +243,24 @@ def test_dash_server_endpoints_and_callbacks() -> None:
     assert resp_dl_clean.status_code == 200
     dl_clean_obj = json.loads(resp_dl_clean.data)["response"]["download-cleaned-xlsx"]["data"]
     assert dl_clean_obj["filename"] == "cleaned_dataset.xlsx"
+
+    # Test pie chart callback across grouping dimensions
+    pie_payload = {
+        "output": "chart-revenue-pie.figure",
+        "outputs": {"id": "chart-revenue-pie", "property": "figure"},
+        "inputs": [
+            {"id": "filter-date-range", "property": "start_date", "value": "2025-01-01"},
+            {"id": "filter-date-range", "property": "end_date", "value": "2025-07-18"},
+            {"id": "filter-route", "property": "value", "value": ["Route 1", "Route 2"]},
+            {"id": "filter-vehicle", "property": "value", "value": ["Bus", "Minibus"]},
+            {"id": "filter-peak", "property": "value", "value": ["Peak", "Off-peak"]},
+            {"id": "filter-ontime", "property": "value", "value": ["Yes", "No"]},
+            {"id": "pie-groupby-radio", "property": "value", "value": "Vehicle_Type"},
+        ],
+        "changedPropIds": ["pie-groupby-radio.value"],
+    }
+    resp_pie = client.post("/_dash-update-component", json=pie_payload)
+    assert resp_pie.status_code == 200
+    pie_fig = json.loads(resp_pie.data)["response"]["chart-revenue-pie"]["figure"]
+    assert pie_fig["data"][0]["type"] == "pie"
+    assert pie_fig["layout"]["title"]["text"] == "Fare Revenue Share by Vehicle Type"

@@ -23,6 +23,7 @@ from dashboard.charts import (  # noqa: E402
     create_ontime_comparison_chart,
     create_passengers_by_route_chart,
     create_passengers_vs_revenue_scatter,
+    create_revenue_share_pie_chart,
 )
 from dashboard.components import (  # noqa: E402
     build_chart_card,
@@ -94,6 +95,17 @@ def create_dash_app() -> dash.Dash:
         className="ontime-radio segmented-pill-group",
     )
 
+    pie_dimension_toggle = dbc.RadioItems(
+        id="pie-groupby-radio",
+        options=[
+            {"label": "By Route", "value": "Route"},
+            {"label": "By Vehicle", "value": "Vehicle_Type"},
+            {"label": "By Peak", "value": "Peak_Period"},
+        ],
+        value="Route",
+        inline=True,
+        className="ontime-radio segmented-pill-group",
+    )
 
     app.layout = html.Div(
         className="app-shell",
@@ -215,7 +227,13 @@ def create_dash_app() -> dash.Dash:
                                     build_chart_card(
                                         "chart-passengers-revenue",
                                         "Trip-level passenger load, fare revenue, vehicle class, and punctuality",
-                                        col_lg=12,
+                                        col_lg=6,
+                                    ),
+                                    build_chart_card(
+                                        "chart-revenue-pie",
+                                        "Proportional fare revenue distribution across active trips",
+                                        header_extra=pie_dimension_toggle,
+                                        col_lg=6,
                                     ),
                                 ]
                             ),
@@ -614,6 +632,39 @@ def _register_callbacks(app: dash.Dash) -> None:
             compute_frequency_table(filtered, "Peak_Period").to_dict("records"),
             _format_table_records(filtered),
         )
+
+    @app.callback(
+        Output("chart-revenue-pie", "figure"),
+        Input("filter-date-range", "start_date"),
+        Input("filter-date-range", "end_date"),
+        Input("filter-route", "value"),
+        Input("filter-vehicle", "value"),
+        Input("filter-peak", "value"),
+        Input("filter-ontime", "value"),
+        Input("pie-groupby-radio", "value"),
+    )
+    def update_revenue_pie_chart(
+        start_date,
+        end_date,
+        routes,
+        vehicle_types,
+        peak_periods,
+        on_time_statuses,
+        pie_groupby,
+    ):
+        try:
+            filtered = filter_data(
+                DATA_FRAME,
+                routes=routes,
+                vehicle_types=vehicle_types,
+                peak_periods=peak_periods,
+                on_time_statuses=on_time_statuses,
+                start_date=start_date,
+                end_date=end_date,
+            )
+        except Exception:
+            return create_revenue_share_pie_chart(DATA_FRAME.iloc[0:0], pie_groupby)
+        return create_revenue_share_pie_chart(filtered, pie_groupby)
 
     @app.callback(
         Output("download-filtered-xlsx", "data"),
