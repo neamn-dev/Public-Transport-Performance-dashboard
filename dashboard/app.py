@@ -500,7 +500,6 @@ def _register_callbacks(app: dash.Dash) -> None:
         )
 
     @app.callback(
-        Output("filter-scope-pill", "children"),
         Output("header-scope-badge", "children"),
         Output("empty-state-container", "children"),
         Output("kpi-passengers-value", "children"),
@@ -557,7 +556,6 @@ def _register_callbacks(app: dash.Dash) -> None:
             )
             empty_df = DATA_FRAME.iloc[0:0]
             return (
-                "0 / 100 Trips Selected",
                 "Filter Error",
                 error_alert,
                 "0",
@@ -580,7 +578,6 @@ def _register_callbacks(app: dash.Dash) -> None:
                 [],
             )
 
-        scope_text = f"{kpis['total_trips']} / {len(DATA_FRAME)} Trips ({kpis['trip_share_pct']:.0f}%)"
         badge_text = f"Active Sample: {kpis['total_trips']} Trips · {kpis['total_fuel_used']:.1f} L Fuel"
 
         empty_banner = None
@@ -596,7 +593,6 @@ def _register_callbacks(app: dash.Dash) -> None:
             stats_df = stats_df.drop(columns=["Column"])
 
         return (
-            scope_text,
             badge_text,
             empty_banner,
             f"{kpis['total_passengers']:,}",

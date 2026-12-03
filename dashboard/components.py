@@ -172,7 +172,7 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                             ),
                             html.Div([
                                 html.H2("TransitDeck", className="brand-title"),
-                                html.Span("Group 3 · Public Transport", className="brand-subtitle"),
+                                html.Span("Public Transport", className="brand-subtitle"),
                             ]),
                         ],
                     ),
@@ -200,7 +200,6 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                         className="sidebar-section-head sidebar-filter-header",
                         children=[
                             html.Span("FILTERS", className="sidebar-section-label mb-0"),
-                            html.Span(id="filter-scope-pill", className="scope-pill"),
                         ],
                     ),
                     html.Div(

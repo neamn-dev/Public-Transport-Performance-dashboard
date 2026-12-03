@@ -164,7 +164,7 @@ def test_dash_server_endpoints_and_callbacks() -> None:
     expected_subset = filter_data(
         DATA_FRAME, routes=["Route 1"], vehicle_types=["Bus"], peak_periods=["Peak"]
     )
-    assert f"{len(expected_subset)} / 100 Trips" in resp_data["filter-scope-pill"]["children"]
+    assert f"{len(expected_subset)} Trips" in resp_data["header-scope-badge"]["children"]
     assert resp_data["kpi-ontime-value"]["children"] == "100.0%"
 
     # Test empty filter state triggers warning banner
