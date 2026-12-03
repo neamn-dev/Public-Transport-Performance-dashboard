@@ -15,20 +15,29 @@ def build_kpi_card(
     subtext_id: str,
     accent_color: str,
     badge_text: str,
+    icon_name: str = "chart",
+    is_hero: bool = False,
 ) -> dbc.Col:
-    """Create a structured, responsive KPI summary card."""
+    """Create a structured, responsive KPI summary card matching the template layout."""
+    card_class = "kpi-card kpi-card--hero" if is_hero else "kpi-card"
+    icon_style = {} if is_hero else {"color": accent_color}
+
     return dbc.Col(
         html.Div(
-            className="kpi-card",
-            style={"borderTop": f"4px solid {accent_color}"},
+            className=card_class,
             children=[
                 html.Div(
-                    className="kpi-card-header",
+                    className="kpi-card-top",
                     children=[
-                        html.Span(title, className="kpi-title"),
+                        html.Div(
+                            className="kpi-icon-box",
+                            style=icon_style,
+                            children=[html.Span(className=f"ui-icon ui-icon-{icon_name}")],
+                        ),
                         html.Span(badge_text, className="kpi-badge"),
                     ],
                 ),
+                html.Div(title, className="kpi-title"),
                 html.Div(id=value_id, className="kpi-value"),
                 html.Div(id=subtext_id, className="kpi-subtext"),
             ],
@@ -174,28 +183,34 @@ def build_chart_card(
     header_extra: Any = None,
     col_lg: int = 6,
 ) -> dbc.Col:
-    """Wrap a Plotly graph in a loading-enabled, cleanly padded container."""
-    header_children = [html.Span(subtitle, className="chart-subtitle")]
+    """Wrap a Plotly graph in a loading-enabled, cleanly padded template card."""
+    card_children: list[Any] = []
     if header_extra is not None:
-        header_children.append(header_extra)
+        card_children.append(
+            html.Div(
+                className="chart-card-meta",
+                children=[html.Div(header_extra, className="chart-header-control")],
+            )
+        )
+    card_children.append(
+        dcc.Loading(
+            type="circle",
+            color="#3B5BDB",
+            children=dcc.Graph(
+                id=graph_id,
+                config={
+                    "displaylogo": False,
+                    "modeBarButtonsToRemove": ["lasso2d", "select2d"],
+                },
+            ),
+        )
+    )
+    card_children.append(html.Div(subtitle, className="chart-subtitle chart-caption"))
 
     return dbc.Col(
         html.Div(
             className="chart-card",
-            children=[
-                html.Div(className="chart-card-meta", children=header_children),
-                dcc.Loading(
-                    type="circle",
-                    color="#0284C7",
-                    children=dcc.Graph(
-                        id=graph_id,
-                        config={
-                            "displaylogo": False,
-                            "modeBarButtonsToRemove": ["lasso2d", "select2d"],
-                        },
-                    ),
-                ),
-            ],
+            children=card_children,
         ),
         xs=12,
         lg=col_lg,

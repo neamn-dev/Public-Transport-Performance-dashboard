@@ -91,8 +91,9 @@ def create_dash_app() -> dash.Dash:
         ],
         value="Route",
         inline=True,
-        className="ontime-radio",
+        className="ontime-radio segmented-pill-group",
     )
+
 
     app.layout = html.Div(
         className="app-shell",
@@ -104,23 +105,42 @@ def create_dash_app() -> dash.Dash:
                     html.Header(
                         className="page-header",
                         children=[
-                            html.Div([
-                                html.H1(
-                                    "Public Transport Performance Dashboard",
-                                    className="page-title",
-                                ),
-                                html.P(
-                                    "Operational analysis of ridership, trip duration, fuel efficiency, "
-                                    "on-time reliability, and fare revenue across 5 urban transit routes "
-                                    f"({MIN_DATE} to {MAX_DATE}).",
-                                    className="page-subtitle",
-                                ),
-                            ]),
-                            html.Div(id="header-scope-badge", className="header-meta-badge"),
+                            html.Div(
+                                className="page-header-left",
+                                children=[
+                                    html.H1(
+                                        "Public Transport Performance",
+                                        className="page-title",
+                                    ),
+                                    html.P(
+                                        "Operational analysis of ridership, trip duration, fuel efficiency, "
+                                        "on-time reliability, and fare revenue across 5 urban transit routes "
+                                        f"({MIN_DATE} to {MAX_DATE}).",
+                                        className="page-subtitle",
+                                    ),
+                                ],
+                            ),
+                            html.Div(
+                                className="header-actions",
+                                children=[
+                                    html.Div(id="header-scope-badge", className="header-meta-badge"),
+                                    html.Div(
+                                        className="header-profile-pill",
+                                        children=[
+                                            html.Span("G3", className="profile-avatar"),
+                                            html.Div([
+                                                html.Div("Group 3", className="profile-name"),
+                                                html.Div("Transit Analytics", className="profile-role"),
+                                            ]),
+                                        ],
+                                    ),
+                                ],
+                            ),
                         ],
                     ),
                     html.Div(id="empty-state-container"),
                     dbc.Row(
+                        className="kpi-row",
                         children=[
                             build_kpi_card(
                                 "Total Passengers",
@@ -128,6 +148,8 @@ def create_dash_app() -> dash.Dash:
                                 "kpi-passengers-sub",
                                 PALETTE["blue"],
                                 "Ridership",
+                                icon_name="users",
+                                is_hero=True,
                             ),
                             build_kpi_card(
                                 "On-Time Rate",
@@ -135,6 +157,7 @@ def create_dash_app() -> dash.Dash:
                                 "kpi-ontime-sub",
                                 PALETTE["teal"],
                                 "Reliability",
+                                icon_name="clock",
                             ),
                             build_kpi_card(
                                 "Total Fare Revenue",
@@ -142,6 +165,7 @@ def create_dash_app() -> dash.Dash:
                                 "kpi-revenue-sub",
                                 PALETTE["amber"],
                                 "ETB",
+                                icon_name="wallet",
                             ),
                             build_kpi_card(
                                 "Avg Trip Duration",
@@ -149,19 +173,20 @@ def create_dash_app() -> dash.Dash:
                                 "kpi-duration-sub",
                                 PALETTE["slate"],
                                 "Operations",
+                                icon_name="route",
                             ),
-                        ]
+                        ],
                     ),
                     dbc.Row(
                         children=[
                             build_chart_card(
                                 "chart-passengers-route",
-                                "Compares cumulative passenger volume and mean occupancy across routes",
+                                "Cumulative passenger volume and mean occupancy across routes",
                                 col_lg=6,
                             ),
                             build_chart_card(
                                 "chart-duration-route",
-                                "Distribution of trip durations (min) showing median, IQR spread, and outliers",
+                                "Trip duration spread (min), median, IQR, and flagged outliers",
                                 col_lg=6,
                             ),
                         ]
@@ -170,13 +195,13 @@ def create_dash_app() -> dash.Dash:
                         children=[
                             build_chart_card(
                                 "chart-ontime-comparison",
-                                "Schedule adherence split across selected operational dimension",
+                                "Schedule adherence split by operational dimension",
                                 header_extra=ontime_dimension_toggle,
                                 col_lg=6,
                             ),
                             build_chart_card(
                                 "chart-monthly-trend",
-                                "Monthly revenue trajectory overlaid with schedule on-time reliability",
+                                "Monthly revenue trajectory overlaid with on-time reliability",
                                 col_lg=6,
                             ),
                         ]
@@ -185,7 +210,7 @@ def create_dash_app() -> dash.Dash:
                         children=[
                             build_chart_card(
                                 "chart-passengers-revenue",
-                                "Trip-level relationship between passenger load, fare revenue, vehicle type, and punctuality",
+                                "Trip-level passenger load, fare revenue, vehicle class, and punctuality",
                                 col_lg=12,
                             ),
                         ]
