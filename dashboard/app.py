@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 import dash
-from dash import Input, Output, State, ctx, dcc, html
+from dash import Input, Output, State, ctx, dcc, html, no_update
 import dash_bootstrap_components as dbc
 import pandas as pd
 
@@ -177,45 +177,52 @@ def create_dash_app() -> dash.Dash:
                             ),
                         ],
                     ),
-                    dbc.Row(
+                    html.Div(
+                        id="section-charts",
+                        className="dashboard-section",
                         children=[
-                            build_chart_card(
-                                "chart-passengers-route",
-                                "Cumulative passenger volume and mean occupancy across routes",
-                                col_lg=6,
+                            dbc.Row(
+                                children=[
+                                    build_chart_card(
+                                        "chart-passengers-route",
+                                        "Cumulative passenger volume and mean occupancy across routes",
+                                        col_lg=6,
+                                    ),
+                                    build_chart_card(
+                                        "chart-duration-route",
+                                        "Trip duration spread (min), median, IQR, and flagged outliers",
+                                        col_lg=6,
+                                    ),
+                                ]
                             ),
-                            build_chart_card(
-                                "chart-duration-route",
-                                "Trip duration spread (min), median, IQR, and flagged outliers",
-                                col_lg=6,
+                            dbc.Row(
+                                children=[
+                                    build_chart_card(
+                                        "chart-ontime-comparison",
+                                        "Schedule adherence split by operational dimension",
+                                        header_extra=ontime_dimension_toggle,
+                                        col_lg=6,
+                                    ),
+                                    build_chart_card(
+                                        "chart-monthly-trend",
+                                        "Monthly revenue trajectory overlaid with on-time reliability",
+                                        col_lg=6,
+                                    ),
+                                ]
                             ),
-                        ]
-                    ),
-                    dbc.Row(
-                        children=[
-                            build_chart_card(
-                                "chart-ontime-comparison",
-                                "Schedule adherence split by operational dimension",
-                                header_extra=ontime_dimension_toggle,
-                                col_lg=6,
+                            dbc.Row(
+                                children=[
+                                    build_chart_card(
+                                        "chart-passengers-revenue",
+                                        "Trip-level passenger load, fare revenue, vehicle class, and punctuality",
+                                        col_lg=12,
+                                    ),
+                                ]
                             ),
-                            build_chart_card(
-                                "chart-monthly-trend",
-                                "Monthly revenue trajectory overlaid with on-time reliability",
-                                col_lg=6,
-                            ),
-                        ]
-                    ),
-                    dbc.Row(
-                        children=[
-                            build_chart_card(
-                                "chart-passengers-revenue",
-                                "Trip-level passenger load, fare revenue, vehicle class, and punctuality",
-                                col_lg=12,
-                            ),
-                        ]
+                        ],
                     ),
                     html.Div(
+                        id="section-tables",
                         className="panel-card",
                         children=[
                             dbc.Tabs(
@@ -332,7 +339,35 @@ def create_dash_app() -> dash.Dash:
 
 
 def _register_callbacks(app: dash.Dash) -> None:
-    """Register interactive filter, visualization, and download callbacks."""
+    """Register interactive navigation, filter, visualization, and download callbacks."""
+
+    @app.callback(
+        Output("nav-overview", "className"),
+        Output("nav-charts", "className"),
+        Output("nav-stats", "className"),
+        Output("nav-records", "className"),
+        Output("section-charts", "className"),
+        Output("section-tables", "className"),
+        Output("analytics-tabs", "active_tab"),
+        Input("nav-overview", "n_clicks"),
+        Input("nav-charts", "n_clicks"),
+        Input("nav-stats", "n_clicks"),
+        Input("nav-records", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def handle_sidebar_navigation(_ov, _ch, _st, _rc):
+        trigger = ctx.triggered_id
+        nav_classes = [
+            "nav-item active" if trigger == nav_id else "nav-item"
+            for nav_id in ("nav-overview", "nav-charts", "nav-stats", "nav-records")
+        ]
+        if trigger == "nav-charts":
+            return (*nav_classes, "dashboard-section", "panel-card is-hidden", no_update)
+        if trigger == "nav-stats":
+            return (*nav_classes, "dashboard-section is-hidden", "panel-card", "tab-stats")
+        if trigger == "nav-records":
+            return (*nav_classes, "dashboard-section is-hidden", "panel-card", "tab-records")
+        return (*nav_classes, "dashboard-section", "panel-card", no_update)
 
     @app.callback(
         Output("filter-date-range", "start_date"),

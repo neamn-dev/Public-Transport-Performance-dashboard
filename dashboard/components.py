@@ -49,6 +49,20 @@ def build_kpi_card(
     )
 
 
+def _build_nav_button(label: str, btn_id: str, icon_name: str, active: bool = False) -> html.Button:
+    """Create a sidebar navigation pill button with icon and label."""
+    cls = "nav-item active" if active else "nav-item"
+    return html.Button(
+        id=btn_id,
+        n_clicks=0,
+        className=cls,
+        children=[
+            html.Span(className=f"ui-icon ui-icon-{icon_name} nav-icon"),
+            html.Span(label, className="nav-label"),
+        ],
+    )
+
+
 def _build_filter_block(
     label: str,
     dropdown_id: str,
@@ -101,11 +115,33 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
             html.Div(
                 className="sidebar-brand",
                 children=[
-                    html.Span("GROUP 3 · TRANSIT ANALYTICS", className="brand-kicker"),
-                    html.H2("Control Panel", className="brand-title"),
-                    html.P(
-                        "Filter trips across routes, fleet types, peak periods, and dates.",
-                        className="brand-subtitle",
+                    html.Div(
+                        className="brand-row",
+                        children=[
+                            html.Div(
+                                className="brand-logo-mark",
+                                children=[html.Span(className="ui-icon ui-icon-transit")],
+                            ),
+                            html.Div([
+                                html.H2("TransitDeck", className="brand-title"),
+                                html.Span("Group 3 · Public Transport", className="brand-subtitle"),
+                            ]),
+                        ],
+                    ),
+                ],
+            ),
+            html.Div(
+                className="sidebar-section sidebar-menu-section",
+                children=[
+                    html.Div("MENU", className="sidebar-section-label"),
+                    html.Nav(
+                        className="sidebar-nav",
+                        children=[
+                            _build_nav_button("Dashboard", "nav-overview", "grid", active=True),
+                            _build_nav_button("Analytics", "nav-charts", "chart", active=False),
+                            _build_nav_button("Statistics", "nav-stats", "table", active=False),
+                            _build_nav_button("Trip Records", "nav-records", "list", active=False),
+                        ],
                     ),
                 ],
             ),
@@ -143,34 +179,41 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                 className="w-100 reset-btn mt-2",
                 n_clicks=0,
             ),
-            html.Hr(className="sidebar-divider"),
             html.Div(
-                className="export-section",
+                className="sidebar-export-card",
                 children=[
-                    html.Label("Export Data", className="filter-label"),
+                    html.Div(
+                        className="export-card-head",
+                        children=[
+                            html.Div(
+                                className="export-card-icon",
+                                children=[html.Span(className="ui-icon ui-icon-download")],
+                            ),
+                            html.Div([
+                                html.Div("Export Reports", className="export-card-title"),
+                                html.Div(
+                                    f"Source: {len(df)} scheduled trips",
+                                    className="export-card-sub",
+                                ),
+                            ]),
+                        ],
+                    ),
                     dbc.Button(
-                        "Download Filtered Data (.xlsx)",
+                        "Download Filtered (.xlsx)",
                         id="btn-download-filtered",
                         color="primary",
-                        className="w-100 export-btn mb-2",
+                        className="w-100 export-btn-primary mb-2",
                         n_clicks=0,
                     ),
                     dbc.Button(
-                        "Download Cleaned Dataset (.xlsx)",
+                        "Download Cleaned (.xlsx)",
                         id="btn-download-cleaned",
-                        color="light",
-                        outline=True,
-                        className="w-100 export-btn",
+                        color="dark",
+                        className="w-100 export-btn-secondary",
                         n_clicks=0,
                     ),
                     dcc.Download(id="download-filtered-xlsx"),
                     dcc.Download(id="download-cleaned-xlsx"),
-                ],
-            ),
-            html.Div(
-                className="sidebar-footer",
-                children=[
-                    html.Small("Source: Group 3 Public Transport Dataset (N = 100 trips)"),
                 ],
             ),
         ],
