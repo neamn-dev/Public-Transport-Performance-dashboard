@@ -109,6 +109,28 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
     min_date = df["Date"].min().date()
     max_date = df["Date"].max().date()
 
+    trip_filters = html.Div(
+        className="filter-group-stack",
+        children=[
+            _build_filter_block("Route", "filter-route", "btn-all-routes", routes),
+            _build_filter_block(
+                "Vehicle Type", "filter-vehicle", "btn-all-vehicles", vehicle_types
+            ),
+            _build_filter_block(
+                "Peak Period", "filter-peak", "btn-all-peaks", peak_periods
+            ),
+        ],
+    )
+
+    performance_filters = html.Div(
+        className="filter-group-stack",
+        children=[
+            _build_filter_block(
+                "On-Time Status", "filter-ontime", "btn-all-ontime", on_time_statuses
+            ),
+        ],
+    )
+
     return html.Aside(
         className="sidebar",
         children=[
@@ -145,39 +167,75 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
                     ),
                 ],
             ),
-            html.Div(id="filter-scope-pill", className="scope-pill"),
             html.Div(
-                className="filter-group",
+                className="sidebar-filter-shell",
                 children=[
-                    html.Label("Date Range", className="filter-label"),
-                    dcc.DatePickerRange(
-                        id="filter-date-range",
-                        min_date_allowed=min_date,
-                        max_date_allowed=max_date,
-                        start_date=min_date,
-                        end_date=max_date,
-                        display_format="YYYY-MM-DD",
-                        className="date-picker-range",
+                    html.Div(
+                        className="sidebar-section-head sidebar-filter-header",
+                        children=[
+                            html.Span("FILTERS", className="sidebar-section-label mb-0"),
+                            html.Span(id="filter-scope-pill", className="scope-pill"),
+                        ],
+                    ),
+                    html.Div(
+                        className="filter-date-section",
+                        children=[
+                            html.Div(
+                                className="filter-label-row",
+                                children=[
+                                    html.Label("Date Filter", className="filter-label"),
+                                ],
+                            ),
+                            dcc.DatePickerRange(
+                                id="filter-date-range",
+                                min_date_allowed=min_date,
+                                max_date_allowed=max_date,
+                                start_date=min_date,
+                                end_date=max_date,
+                                display_format="YYYY-MM-DD",
+                                className="date-picker-range",
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="sidebar-filters-scroll",
+                        children=[
+                            dbc.Accordion(
+                                id="filter-accordion",
+                                always_open=True,
+                                start_collapsed=True,
+                                flush=True,
+                                className="filter-accordion",
+                                children=[
+                                    dbc.AccordionItem(
+                                        id="accordion-trip-item",
+                                        item_id="group-trip",
+                                        title="Trip Characteristics",
+                                        children=trip_filters,
+                                    ),
+                                    dbc.AccordionItem(
+                                        id="accordion-perf-item",
+                                        item_id="group-perf",
+                                        title="Performance Filter",
+                                        children=performance_filters,
+                                    ),
+                                ],
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="sidebar-filter-footer",
+                        children=[
+                            dbc.Button(
+                                "Reset All Filters",
+                                id="btn-reset-filters",
+                                color="light",
+                                className="w-100 reset-btn",
+                                n_clicks=0,
+                            ),
+                        ],
                     ),
                 ],
-            ),
-            _build_filter_block("Route", "filter-route", "btn-all-routes", routes),
-            _build_filter_block(
-                "Vehicle Type", "filter-vehicle", "btn-all-vehicles", vehicle_types
-            ),
-            _build_filter_block(
-                "Peak Period", "filter-peak", "btn-all-peaks", peak_periods
-            ),
-            _build_filter_block(
-                "On-Time Status", "filter-ontime", "btn-all-ontime", on_time_statuses
-            ),
-            dbc.Button(
-                "Reset All Filters",
-                id="btn-reset-filters",
-                color="secondary",
-                outline=True,
-                className="w-100 reset-btn mt-2",
-                n_clicks=0,
             ),
             html.Div(
                 className="sidebar-export-card",

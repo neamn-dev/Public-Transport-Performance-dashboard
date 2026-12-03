@@ -232,97 +232,187 @@ body {
 
 .scope-pill {
   background-color: var(--accent-soft);
-  border: 1px solid #dbeafe;
   border-radius: 999px;
-  padding: 5px 10px;
-  font-size: 11px;
+  padding: 2px 9px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--accent-primary);
-  text-align: center;
+}
+
+/* Structured Filter Panel & Independent Scroll Region */
+.sidebar-filter-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 10px;
+}
+
+.sidebar-filter-header {
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.sidebar-filters-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.sidebar-filters-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-filters-scroll::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 999px;
+}
+
+.sidebar-filter-footer {
+  flex-shrink: 0;
+  padding-top: 6px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.filter-date-section {
+  flex-shrink: 0;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.filter-status-hint {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.filter-group-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .filter-group {
-  margin-bottom: 12px;
+  margin-bottom: 0;
 }
 
 .filter-label-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .filter-label {
   font-size: 12px;
   font-weight: 600;
   color: #334155;
-  margin-bottom: 4px;
+  margin-bottom: 0;
   display: block;
 }
 
 .select-all-btn {
   padding: 0 !important;
   font-size: 11px !important;
+  font-weight: 600 !important;
   color: #64748b !important;
   text-decoration: none !important;
 }
 
 .select-all-btn:hover {
+  color: var(--accent-primary) !important;
   text-decoration: underline !important;
 }
 
-/* Keep Dash 4 Dropdown and DatePicker inputs high-contrast inside dark sidebar */
-.sidebar .dash-dropdown,
-.sidebar .dash-datepicker-input,
-.sidebar .dash-datepicker-input-wrapper,
-.sidebar .dash-datepicker-range {
-  color: #0f172a !important;
-  font-size: 12px;
+/* Collapsible Filter Accordion Groups */
+.filter-accordion .accordion-item {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  background-color: #ffffff;
+  margin-bottom: 10px;
 }
 
-.sidebar .dash-datepicker-input {
+.filter-accordion .accordion-item:last-child {
+  margin-bottom: 0;
+}
+
+.filter-accordion .accordion-button {
+  padding: 10px 12px !important;
+  font-size: 12.5px !important;
   font-weight: 600 !important;
+  color: var(--text-primary) !important;
+  background-color: #f8fafc !important;
+  border-radius: 11px !important;
+  box-shadow: none !important;
 }
 
-.sidebar .dash-dropdown button,
-.sidebar .dash-dropdown input,
-.sidebar .dash-dropdown span {
-  color: #0f172a;
+.filter-accordion .accordion-button:not(.collapsed) {
+  background-color: #f1f5f9 !important;
+  color: var(--accent-primary) !important;
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
 }
 
-.sidebar .DateRangePicker {
-  width: 100%;
+.filter-accordion .accordion-button::after {
+  width: 14px;
+  height: 14px;
+  background-size: 14px;
+  opacity: 0.65;
 }
 
-.sidebar .DateRangePickerInput {
+.filter-accordion .accordion-collapse.collapse.show {
+  overflow: visible !important;
+}
+
+.filter-accordion .accordion-body {
+  padding: 11px 10px !important;
   background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  border-radius: 6px;
+  border-top: 1px solid #eef2f6;
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+/* Light-surface styling for Dash 4 Dropdown & DatePicker inside white sidebar */
+.sidebar .dash-dropdown-wrapper {
   width: 100%;
-  display: flex;
+}
+
+.sidebar .dash-dropdown {
+  min-height: 36px;
+  border-radius: 9px !important;
+  border: 1px solid #e2e8f0 !important;
+  background-color: #f8fafc !important;
+  color: var(--text-primary) !important;
+  font-size: 12.5px;
+  padding: 2px 8px;
+}
+
+.sidebar .dash-dropdown:focus-within {
+  border-color: var(--accent-primary) !important;
+  box-shadow: 0 0 0 2px rgba(59, 91, 219, 0.14) !important;
+  background-color: #ffffff !important;
+}
+
+.sidebar .dash-dropdown-grid-container {
   align-items: center;
-  justify-content: space-between;
-  padding: 1px 4px;
+  gap: 6px;
 }
 
-.sidebar .DateInput {
-  background: transparent;
-  width: 44%;
-}
-
-.sidebar .DateInput_input {
-  background-color: #ffffff;
-  color: #0f172a;
-  font-size: 12px;
+.sidebar .dash-dropdown-value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-primary);
   font-weight: 500;
-  padding: 6px 4px;
-  border: none;
-  text-align: center;
-  width: 100%;
-}
-
-.sidebar .DateRangePickerInput_arrow_svg {
-  fill: #475569;
 }
 
 .reset-btn {
