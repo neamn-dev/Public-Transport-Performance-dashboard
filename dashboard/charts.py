@@ -327,3 +327,94 @@ def create_passengers_vs_revenue_scatter(df: pd.DataFrame) -> go.Figure:
     fig.update_yaxes(title_text="Fare Revenue (ETB)")
     return fig
 
+
+def create_revenue_share_pie_chart(df: pd.DataFrame, group_by: str = "Route") -> go.Figure:
+    """Create a donut pie chart showing fare revenue share across the selected dimension."""
+    valid_dims = {
+        "Route": "Route",
+        "Vehicle_Type": "Vehicle Type",
+        "Peak_Period": "Peak Period",
+    }
+    col = group_by if group_by in valid_dims else "Route"
+    dim_label = valid_dims[col]
+    title = f"Fare Revenue Share by {dim_label}"
+    if df.empty:
+        return build_empty_figure(title)
+
+    grouped = (
+        df.groupby(col, as_index=False)
+        .agg(
+            Total_Revenue=("Fare_Revenue_ETB", "sum"),
+            Trips=("Trip_ID", "count"),
+            Total_Passengers=("Passengers", "sum"),
+        )
+    )
+    if col == "Route":
+        order = [r for r in ROUTE_ORDER if r in grouped[col].unique()]
+        grouped[col] = pd.Categorical(grouped[col], categories=order, ordered=True)
+        grouped = grouped.sort_values(col)
+    else:
+        grouped = grouped.sort_values("Total_Revenue", ascending=False)
+
+    color_map = {
+        "Bus": PALETTE["blue"],
+        "Minibus": PALETTE["amber"],
+        "Peak": PALETTE["blue"],
+        "Off-peak": PALETTE["teal"],
+    }
+    route_colors = [PALETTE["blue"], PALETTE["teal"], PALETTE["amber"], "#6366F1", PALETTE["muted"]]
+    if col == "Route":
+        slice_colors = [route_colors[i % len(route_colors)] for i in range(len(grouped))]
+    else:
+        slice_colors = [color_map.get(str(val), PALETTE["blue"]) for val in grouped[col]]
+
+    total_rev = int(grouped["Total_Revenue"].sum())
+    fig = go.Figure(
+        go.Pie(
+            labels=grouped[col].astype(str),
+            values=grouped["Total_Revenue"],
+            hole=0.56,
+            sort=False,
+            domain={"x": [0.0, 0.70], "y": [0.06, 0.94]},
+            marker={"colors": slice_colors, "line": {"color": "#FFFFFF", "width": 2.5}},
+            textinfo="percent",
+            textposition="inside",
+            insidetextfont={"color": "#FFFFFF", "size": 11.5},
+            customdata=grouped[["Trips", "Total_Passengers"]],
+            hovertemplate=(
+                "<b>%{label}</b><br>"
+                "Fare Revenue: %{value:,} ETB (%{percent})<br>"
+                "Trips: %{customdata[0]}<br>"
+                "Passengers: %{customdata[1]:,}"
+                "<extra></extra>"
+            ),
+        )
+    )
+
+    fig = _apply_base_layout(fig, title)
+    fig.update_layout(
+        margin={"l": 20, "r": 20, "t": 68, "b": 20},
+        legend={
+            "orientation": "v",
+            "x": 0.75,
+            "xanchor": "left",
+            "y": 0.5,
+            "yanchor": "middle",
+            "font": {"size": 12, "color": PALETTE["slate"]},
+        },
+        annotations=[
+            {
+                "text": f"<b>{total_rev:,}</b><br><span style='font-size:11px;color:#64748B'>Total ETB</span>",
+                "x": 0.35,
+                "y": 0.50,
+                "xref": "paper",
+                "yref": "paper",
+                "showarrow": False,
+                "font": {"size": 15, "color": PALETTE["navy"]},
+                "align": "center",
+            }
+        ],
+    )
+    fig.update_xaxes(visible=False)
+    fig.update_yaxes(visible=False)
+    return fig
