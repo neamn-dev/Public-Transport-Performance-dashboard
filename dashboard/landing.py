@@ -9,6 +9,38 @@ import pandas as pd
 
 
 
+def _build_landing_kpi_card(
+    title: str,
+    value: str,
+    subtext: str,
+    badge_text: str,
+    icon_name: str,
+    is_hero: bool = False,
+    tone: str = "cobalt",
+) -> html.Div:
+    """Build a snapshot KPI card styled consistently with TransitDeck's dashboard."""
+    card_cls = "landing-kpi-card landing-kpi-card--hero" if is_hero else "landing-kpi-card"
+    icon_cls = "landing-kpi-icon" if is_hero else f"landing-kpi-icon landing-kpi-icon--{tone}"
+    return html.Div(
+        className=card_cls,
+        children=[
+            html.Div(
+                className="landing-kpi-top",
+                children=[
+                    html.Div(
+                        className=icon_cls,
+                        children=[html.Span(className=f"ui-icon ui-icon-{icon_name}")],
+                    ),
+                    html.Span(badge_text, className="landing-kpi-badge"),
+                ],
+            ),
+            html.Div(title, className="landing-kpi-label"),
+            html.Div(value, className="landing-kpi-value"),
+            html.Div(subtext, className="landing-kpi-subtext"),
+        ],
+    )
+
+
 def _build_preview_window(preview_src: str | None, kpis: dict[str, Any], card_id: str) -> html.Div:
     """Render a clean framed preview of the live TransitDeck dashboard."""
     if preview_src:
@@ -160,6 +192,69 @@ def build_landing_page(
         ],
     )
 
+    overview = html.Section(
+        id="overview",
+        className="landing-section",
+        children=[
+            html.Div(
+                className="landing-container",
+                children=[
+                    html.Div(
+                        className="landing-section-head landing-section-head--centered",
+                        children=[
+                            html.Span("PROJECT OVERVIEW", className="landing-section-kicker"),
+                            html.H2(
+                                "Live dataset snapshot",
+                                className="landing-section-title",
+                            ),
+                            html.P(
+                                "Built directly on the validated Group 3 transport dataset—every KPI and chart stays synchronized.",
+                                className="landing-section-subtitle",
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="landing-kpi-grid",
+                        children=[
+                            _build_landing_kpi_card(
+                                "Total Passengers",
+                                f"{kpis['total_passengers']:,}",
+                                f"Avg {kpis['avg_passengers']:.1f} passengers/trip",
+                                "Ridership",
+                                "users",
+                                is_hero=True,
+                            ),
+                            _build_landing_kpi_card(
+                                "On-Time Rate",
+                                f"{kpis['on_time_rate']:.1f}%",
+                                f"{kpis['on_time_trips']} on-time vs. {kpis['delayed_trips']} delayed",
+                                "Reliability",
+                                "clock",
+                                tone="teal",
+                            ),
+                            _build_landing_kpi_card(
+                                "Total Fare Revenue",
+                                f"{kpis['total_fare_revenue']:,} ETB",
+                                f"Avg {kpis['avg_fare_revenue']:.1f} ETB/trip",
+                                "ETB",
+                                "wallet",
+                                tone="amber",
+                            ),
+                            _build_landing_kpi_card(
+                                "Avg Trip Duration",
+                                f"{kpis['avg_trip_duration']:.1f} min",
+                                f"Efficiency: {kpis['passengers_per_liter']:.2f} pax/L",
+                                "Operations",
+                                "route",
+                                tone="slate",
+                            ),
+                        ],
+                    ),
+                ],
+            )
+        ],
+    )
+
     footer = html.Footer(
         className="landing-footer",
         children=[
@@ -194,5 +289,5 @@ def build_landing_page(
     return html.Div(
         id="landing-page",
         className="landing-shell",
-        children=[navbar, hero, preview_showcase, footer],
+        children=[navbar, hero, preview_showcase, overview, footer],
     )
