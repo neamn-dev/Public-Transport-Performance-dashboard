@@ -276,7 +276,7 @@ def test_landing_page_default_and_multipage_routing() -> None:
     layout_resp = client.get("/_dash-layout")
     assert layout_resp.status_code == 200
     layout_text = json.dumps(json.loads(layout_resp.data))
-    assert "hero-go-dashboard-btn" in layout_text
+    assert "nav-go-dashboard-btn" in layout_text
     assert '"/dashboard"' in layout_text
 
     # Routing callback serves landing page for / and fallback routes
@@ -291,7 +291,7 @@ def test_landing_page_default_and_multipage_routing() -> None:
         assert res_home.status_code == 200
         home_text = res_home.data.decode("utf-8")
         assert "landing-page" in home_text
-        assert "hero-go-dashboard-btn" in home_text
+        assert "nav-go-dashboard-btn" in home_text
 
     # Routing callback serves full dashboard layout for /dashboard with Home return links
     dash_payload = {

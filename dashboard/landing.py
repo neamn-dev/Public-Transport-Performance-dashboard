@@ -8,7 +8,6 @@ from dash import dcc, html
 import pandas as pd
 
 
-
 _CAPABILITIES: list[dict[str, str]] = [
     {
         "title": "Smart Multi-Filtering",
@@ -165,6 +164,16 @@ def build_landing_page(
                             html.A("Capabilities", href="#capabilities", className="landing-nav-link"),
                         ],
                     ),
+                    dcc.Link(
+                        id="nav-go-dashboard-btn",
+                        href="/dashboard",
+                        refresh=False,
+                        className="landing-btn landing-btn-primary landing-btn-sm",
+                        children=[
+                            html.Span("Go to Dashboard"),
+                            html.Span(className="ui-icon ui-icon-arrow-right landing-btn-icon"),
+                        ],
+                    ),
                 ],
             )
         ],
@@ -176,10 +185,6 @@ def build_landing_page(
             html.Div(
                 className="landing-container landing-hero-centered",
                 children=[
-                    html.Span(
-                        "GROUP 3 · PUBLIC TRANSPORT ANALYTICS",
-                        className="landing-eyebrow",
-                    ),
                     html.H1(
                         "Urban transit performance, clear at a glance.",
                         className="landing-hero-title",
@@ -188,21 +193,6 @@ def build_landing_page(
                         "Monitor ridership, schedule reliability, travel durations, fuel efficiency, "
                         "and fare revenue across five urban routes in one interactive workspace.",
                         className="landing-hero-lead",
-                    ),
-                    html.Div(
-                        className="landing-cta-group",
-                        children=[
-                            dcc.Link(
-                                id="hero-go-dashboard-btn",
-                                href="/dashboard",
-                                refresh=False,
-                                className="landing-btn landing-btn-primary landing-btn-lg",
-                                children=[
-                                    html.Span("Go to Dashboard"),
-                                    html.Span(className="ui-icon ui-icon-arrow-right landing-btn-icon"),
-                                ],
-                            ),
-                        ],
                     ),
                     html.Div(
                         className="landing-fact-chips",
@@ -251,7 +241,7 @@ def build_landing_page(
                                 className="landing-section-title",
                             ),
                             html.P(
-                                "Built directly on the validated Group 3 transport dataset—every KPI and chart stays synchronized.",
+                                "Built directly on the validated public transport dataset—every KPI and chart stays synchronized.",
                                 className="landing-section-subtitle",
                             ),
                         ],
@@ -344,7 +334,7 @@ def build_landing_page(
                             html.Div([
                                 html.Div("TransitDeck", className="landing-footer-title"),
                                 html.Div(
-                                    "Group 3 · Public Transport Performance",
+                                    "Public Transport Performance",
                                     className="landing-footer-sub",
                                 ),
                             ]),
