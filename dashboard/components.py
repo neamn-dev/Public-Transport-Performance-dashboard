@@ -163,17 +163,25 @@ def build_sidebar(df: pd.DataFrame) -> html.Aside:
             html.Div(
                 className="sidebar-brand",
                 children=[
-                    html.Div(
-                        className="brand-row",
+                    dcc.Link(
+                        id="sidebar-brand-home-link",
+                        href="/",
+                        refresh=False,
+                        className="brand-home-link",
                         children=[
                             html.Div(
-                                className="brand-logo-mark",
-                                children=[html.Span(className="ui-icon ui-icon-transit")],
+                                className="brand-row",
+                                children=[
+                                    html.Div(
+                                        className="brand-logo-mark",
+                                        children=[html.Span(className="ui-icon ui-icon-transit")],
+                                    ),
+                                    html.Div([
+                                        html.H2("TransitDeck", className="brand-title"),
+                                        html.Span("Public Transport", className="brand-subtitle"),
+                                    ]),
+                                ],
                             ),
-                            html.Div([
-                                html.H2("TransitDeck", className="brand-title"),
-                                html.Span("Public Transport", className="brand-subtitle"),
-                            ]),
                         ],
                     ),
                 ],

@@ -156,6 +156,19 @@ body {
   flex-shrink: 0;
 }
 
+.brand-home-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  transition: opacity 0.15s ease;
+}
+
+.brand-home-link:hover {
+  opacity: 0.88;
+  color: inherit;
+}
+
 .brand-row {
   display: flex;
   align-items: center;
