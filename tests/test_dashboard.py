@@ -264,3 +264,45 @@ def test_dash_server_endpoints_and_callbacks() -> None:
     pie_fig = json.loads(resp_pie.data)["response"]["chart-revenue-pie"]["figure"]
     assert pie_fig["data"][0]["type"] == "pie"
     assert pie_fig["layout"]["title"]["text"] == "Fare Revenue Share by Vehicle Type"
+
+
+def test_landing_page_default_and_multipage_routing() -> None:
+    """Verify landing page renders at /, /dashboard opens the dashboard, and home return works."""
+    client = app.server.test_client()
+    assert client.get("/").status_code == 200
+    assert client.get("/dashboard").status_code == 200
+
+    # Default initial layout shows the TransitDeck landing page with Go to Dashboard CTAs
+    layout_resp = client.get("/_dash-layout")
+    assert layout_resp.status_code == 200
+    layout_text = json.dumps(json.loads(layout_resp.data))
+    assert "hero-go-dashboard-btn" in layout_text
+    assert '"/dashboard"' in layout_text
+
+    # Routing callback serves landing page for / and fallback routes
+    for path in ("/", "/nonexistent-route"):
+        route_payload = {
+            "output": "page-content.children",
+            "outputs": {"id": "page-content", "property": "children"},
+            "inputs": [{"id": "url", "property": "pathname", "value": path}],
+            "changedPropIds": ["url.pathname"],
+        }
+        res_home = client.post("/_dash-update-component", json=route_payload)
+        assert res_home.status_code == 200
+        home_text = res_home.data.decode("utf-8")
+        assert "landing-page" in home_text
+        assert "hero-go-dashboard-btn" in home_text
+
+    # Routing callback serves full dashboard layout for /dashboard with Home return links
+    dash_payload = {
+        "output": "page-content.children",
+        "outputs": {"id": "page-content", "property": "children"},
+        "inputs": [{"id": "url", "property": "pathname", "value": "/dashboard"}],
+        "changedPropIds": ["url.pathname"],
+    }
+    res_dash = client.post("/_dash-update-component", json=dash_payload)
+    assert res_dash.status_code == 200
+    dash_text = res_dash.data.decode("utf-8")
+    assert "kpi-passengers-value" in dash_text
+    assert "dashboard-back-home-link" in dash_text
+    assert "sidebar-brand-home-link" in dash_text
