@@ -9,6 +9,45 @@ import pandas as pd
 
 
 
+def _build_preview_window(preview_src: str | None, kpis: dict[str, Any], card_id: str) -> html.Div:
+    """Render a clean framed preview of the live TransitDeck dashboard."""
+    if preview_src:
+        visual_body: Any = html.Img(
+            src=preview_src,
+            alt="TransitDeck live analytics dashboard preview showing KPI cards and Plotly charts",
+            className="landing-preview-img",
+        )
+    else:
+        visual_body = html.Div(
+            className="landing-preview-fallback",
+            children=[
+                html.Div("TransitDeck Live Analytics Workspace", className="fw-bold mb-1"),
+                html.Span(
+                    f"{kpis['total_trips']} scheduled trips · {kpis['on_time_rate']:.1f}% on-time rate",
+                    className="text-muted small",
+                ),
+            ],
+        )
+
+    return html.Div(
+        id=card_id,
+        className="landing-preview-frame",
+        children=[
+            html.Div(
+                className="landing-browser-bar",
+                children=[
+                    html.Div(
+                        className="landing-browser-dots",
+                        children=[html.Span(), html.Span(), html.Span()],
+                    ),
+                    html.Div("transitdeck /dashboard", className="landing-browser-url"),
+                ],
+            ),
+            html.Div(className="landing-preview-media", children=[visual_body]),
+        ],
+    )
+
+
 def build_landing_page(
     df: pd.DataFrame,
     kpis: dict[str, Any],
@@ -103,6 +142,24 @@ def build_landing_page(
         ],
     )
 
+    preview_showcase = html.Section(
+        id="preview",
+        className="landing-preview-section",
+        children=[
+            html.Div(
+                className="landing-container",
+                children=[
+                    html.Div(
+                        className="landing-preview-showcase",
+                        children=[
+                            _build_preview_window(preview_src, kpis, "landing-hero-preview"),
+                        ],
+                    )
+                ],
+            )
+        ],
+    )
+
     footer = html.Footer(
         className="landing-footer",
         children=[
@@ -137,5 +194,5 @@ def build_landing_page(
     return html.Div(
         id="landing-page",
         className="landing-shell",
-        children=[navbar, hero, footer],
+        children=[navbar, hero, preview_showcase, footer],
     )
