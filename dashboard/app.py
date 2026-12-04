@@ -39,9 +39,12 @@ from dashboard.data_processing import (  # noqa: E402
     filter_data,
     load_or_prepare_cleaned_data,
 )
+from dashboard.landing import build_landing_page  # noqa: E402
 
 # Load or build the cleaned dataset once at startup; callbacks treat it as read-only.
 DATA_FRAME = load_or_prepare_cleaned_data()
+BASELINE_KPIS = calculate_kpis(DATA_FRAME, baseline_df=DATA_FRAME)
+PREVIEW_ASSET_PATH = PROJECT_ROOT / "dashboard" / "assets" / "dashboard-preview.png"
 ALL_ROUTES = sorted(DATA_FRAME["Route"].unique().tolist())
 ALL_VEHICLES = sorted(DATA_FRAME["Vehicle_Type"].unique().tolist())
 ALL_PEAKS = sorted(DATA_FRAME["Peak_Period"].unique().tolist())
@@ -74,15 +77,8 @@ def _format_table_records(df: pd.DataFrame) -> list[dict]:
     return view.to_dict("records")
 
 
-def create_dash_app() -> dash.Dash:
-    """Construct and configure the Dash application and its callbacks."""
-    app = dash.Dash(
-        __name__,
-        external_stylesheets=[dbc.themes.BOOTSTRAP],
-        meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
-        title="Public Transport Performance Dashboard",
-    )
-
+def _build_dashboard_layout() -> html.Div:
+    """Build the interactive TransitDeck dashboard layout (/dashboard)."""
     ontime_dimension_toggle = dbc.RadioItems(
         id="ontime-groupby-radio",
         options=[
@@ -107,7 +103,7 @@ def create_dash_app() -> dash.Dash:
         className="ontime-radio segmented-pill-group",
     )
 
-    app.layout = html.Div(
+    return html.Div(
         className="app-shell",
         children=[
             build_sidebar(DATA_FRAME),
@@ -135,6 +131,16 @@ def create_dash_app() -> dash.Dash:
                             html.Div(
                                 className="header-actions",
                                 children=[
+                                    dcc.Link(
+                                        id="dashboard-back-home-link",
+                                        href="/",
+                                        refresh=False,
+                                        className="header-home-btn",
+                                        children=[
+                                            html.Span(className="ui-icon ui-icon-home"),
+                                            html.Span("Home"),
+                                        ],
+                                    ),
                                     html.Div(id="header-scope-badge", className="header-meta-badge"),
                                     html.Div(
                                         className="header-profile-pill",
@@ -352,6 +358,49 @@ def create_dash_app() -> dash.Dash:
             ),
         ],
     )
+
+
+def create_dash_app() -> dash.Dash:
+    """Construct and configure the multi-page TransitDeck Dash application."""
+    app = dash.Dash(
+        __name__,
+        external_stylesheets=[dbc.themes.BOOTSTRAP],
+        meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
+        title="TransitDeck · Public Transport Performance",
+        suppress_callback_exceptions=True,
+    )
+
+    preview_src = (
+        app.get_asset_url("dashboard-preview.png")
+        if PREVIEW_ASSET_PATH.exists()
+        else None
+    )
+    landing_layout = build_landing_page(DATA_FRAME, BASELINE_KPIS, preview_src=preview_src)
+    dashboard_layout = _build_dashboard_layout()
+
+    app.layout = html.Div(
+        [
+            dcc.Location(id="url", refresh=False),
+            html.Div(id="page-content", children=landing_layout),
+        ]
+    )
+    app.validation_layout = html.Div(
+        [
+            dcc.Location(id="url", refresh=False),
+            landing_layout,
+            dashboard_layout,
+        ]
+    )
+
+    @app.callback(
+        Output("page-content", "children"),
+        Input("url", "pathname"),
+    )
+    def display_page(pathname: str | None):
+        normalized = (pathname or "/").rstrip("/") or "/"
+        if normalized == "/dashboard":
+            return dashboard_layout
+        return landing_layout
 
     _register_callbacks(app)
     return app

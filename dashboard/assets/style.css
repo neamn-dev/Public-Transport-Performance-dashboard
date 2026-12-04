@@ -602,6 +602,33 @@ body {
   gap: 10px;
 }
 
+.header-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.header-home-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.header-home-btn .ui-icon {
+  width: 14px;
+  height: 14px;
+}
+
 .header-meta-badge {
   background-color: var(--bg-surface);
   color: var(--text-primary);
