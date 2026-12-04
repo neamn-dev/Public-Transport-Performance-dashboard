@@ -9,6 +9,34 @@ import pandas as pd
 
 
 
+_CAPABILITIES: list[dict[str, str]] = [
+    {
+        "title": "Smart Multi-Filtering",
+        "description": "Filter trips by date range, route, vehicle class, peak period, and on-time status.",
+        "icon": "sliders",
+        "tone": "cobalt",
+    },
+    {
+        "title": "Interactive Visualizations",
+        "description": "Compare ridership, trip duration spread, monthly reliability, and revenue share.",
+        "icon": "chart",
+        "tone": "teal",
+    },
+    {
+        "title": "Stats & Trip Explorer",
+        "description": "Inspect live summary statistics, frequency tables, and searchable trip records.",
+        "icon": "table",
+        "tone": "amber",
+    },
+    {
+        "title": "One-Click Excel Exports",
+        "description": "Download filtered slices or the full cleaned dataset directly as .xlsx workbooks.",
+        "icon": "download",
+        "tone": "slate",
+    },
+]
+
+
 def _build_landing_kpi_card(
     title: str,
     value: str,
@@ -37,6 +65,21 @@ def _build_landing_kpi_card(
             html.Div(title, className="landing-kpi-label"),
             html.Div(value, className="landing-kpi-value"),
             html.Div(subtext, className="landing-kpi-subtext"),
+        ],
+    )
+
+
+def _build_capability_card(item: dict[str, str]) -> html.Div:
+    """Render a concise capability card with icon, short title, and one-line summary."""
+    return html.Div(
+        className="landing-cap-card",
+        children=[
+            html.Div(
+                className=f"landing-cap-icon landing-cap-icon--{item['tone']}",
+                children=[html.Span(className=f"ui-icon ui-icon-{item['icon']}")],
+            ),
+            html.H3(item["title"], className="landing-cap-title"),
+            html.P(item["description"], className="landing-cap-desc"),
         ],
     )
 
@@ -255,6 +298,36 @@ def build_landing_page(
         ],
     )
 
+    capabilities = html.Section(
+        id="capabilities",
+        className="landing-section landing-section--alt",
+        children=[
+            html.Div(
+                className="landing-container",
+                children=[
+                    html.Div(
+                        className="landing-section-head landing-section-head--centered",
+                        children=[
+                            html.Span("ANALYTICAL CAPABILITIES", className="landing-section-kicker"),
+                            html.H2(
+                                "Everything inside the dashboard",
+                                className="landing-section-title",
+                            ),
+                            html.P(
+                                "Four focused workflows designed for fast operational analysis.",
+                                className="landing-section-subtitle",
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        className="landing-cap-grid",
+                        children=[_build_capability_card(item) for item in _CAPABILITIES],
+                    ),
+                ],
+            )
+        ],
+    )
+
     footer = html.Footer(
         className="landing-footer",
         children=[
@@ -289,5 +362,5 @@ def build_landing_page(
     return html.Div(
         id="landing-page",
         className="landing-shell",
-        children=[navbar, hero, preview_showcase, overview, footer],
+        children=[navbar, hero, preview_showcase, overview, capabilities, footer],
     )
