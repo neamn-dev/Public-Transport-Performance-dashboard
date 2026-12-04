@@ -186,7 +186,7 @@ def build_landing_page(
                 className="landing-container landing-hero-centered",
                 children=[
                     html.H1(
-                        "Urban transit performance, clear at a glance.",
+                        "Urban transit performance, clear at a glance",
                         className="landing-hero-title",
                     ),
                     html.P(

@@ -360,11 +360,18 @@ def _build_dashboard_layout() -> html.Div:
     )
 
 
+GOOGLE_FONTS_URL = (
+    "https://fonts.googleapis.com/css2?"
+    "family=Inter:wght@400;500;600;700&"
+    "family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+)
+
+
 def create_dash_app() -> dash.Dash:
     """Construct and configure the multi-page TransitDeck Dash application."""
     app = dash.Dash(
         __name__,
-        external_stylesheets=[dbc.themes.BOOTSTRAP],
+        external_stylesheets=[dbc.themes.BOOTSTRAP, GOOGLE_FONTS_URL],
         meta_tags=[{"name": "viewport", "content": "width=device-width, initial-scale=1"}],
         title="TransitDeck · Public Transport Performance",
         suppress_callback_exceptions=True,
