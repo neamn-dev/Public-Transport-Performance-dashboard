@@ -884,3 +884,228 @@ body {
     padding: 0 0 20px 0;
   }
 }
+
+/* ==========================================================================
+   TransitDeck SaaS Landing Page (/)
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+.landing-shell {
+  min-height: 100vh;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 18% 0%, rgba(59, 91, 219, 0.08) 0%, transparent 45%),
+    radial-gradient(circle at 86% 6%, rgba(13, 148, 136, 0.06) 0%, transparent 40%),
+    var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.landing-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* Landing Navbar */
+.landing-navbar-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.landing-navbar {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.landing-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.landing-brand .brand-title {
+  display: block;
+  line-height: 1.15;
+}
+
+.landing-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.landing-nav-link {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.landing-nav-link:hover {
+  color: var(--accent-primary);
+}
+
+/* Primary Landing Action Button */
+.landing-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.landing-btn-sm {
+  padding: 9px 17px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+
+.landing-btn-primary {
+  background-color: var(--accent-primary);
+  color: #ffffff;
+  border: 1px solid var(--accent-primary);
+  box-shadow: 0 8px 20px rgba(59, 91, 219, 0.25);
+}
+
+.landing-btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(59, 91, 219, 0.32);
+}
+
+.landing-btn-icon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Spacious Centered Hero */
+.landing-hero-section {
+  padding: 44px 0 34px 0;
+}
+
+.landing-hero-centered {
+  max-width: 780px;
+  text-align: center;
+}
+
+.landing-eyebrow {
+  display: inline-block;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+  border: 1px solid #dbeafe;
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.landing-hero-title {
+  font-size: clamp(30px, 4.4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+}
+
+.landing-hero-lead {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 auto 26px auto;
+  max-width: 610px;
+}
+
+.landing-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.landing-fact-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.landing-fact-chip {
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Landing Footer */
+.landing-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  padding: 24px 0;
+}
+
+.landing-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.landing-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo-mark--sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+}
+
+.landing-footer-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.landing-footer-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.landing-footer-stack {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
